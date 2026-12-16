@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>От Градинката — За хоби градинари</title>
+
+  <!-- Иконка за браузър и начален екран на телефон -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- Google Fonts: Inter и Merriweather с пълна поддръжка на кирилица -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#6C8E1B',        // Точното зелено от логото (навсякъде + целия футър)
+            brandHover: '#567314',   // По-тъмно зелено при задържане (hover)
+            brandSoft: '#F2F6E8',    // Нежен светлозелен фон за акценти и баджове
+            brandBorder: '#D8E4BC',  // Светлозелена рамка
+            cream: '#FAF8F3',        // Свеж кремав пергаментов фон на страницата
+            posterBg: '#FDF6E9',     // Топъл фон за постера на календара
+            cardBorder: '#E7E9DD',   // Деликатна рамка за белите карти
+            tomato: '#DC3F22',       // Доматено червено (акцент от постера)
+            sunlit: '#F8D866',       // Слънчево жълто (акцент от постера)
+            ink: '#28301E',          // Основен тъмен текст с отличен контраст
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            airy: '0 8px 28px -8px rgba(40, 48, 30, 0.08), 0 2px 6px -2px rgba(40, 48, 30, 0.04)',
+            airyHover: '0 16px 34px -10px rgba(108, 142, 27, 0.22), 0 4px 10px -2px rgba(40, 48, 30, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F3;
+      color: #28301E;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Плавно отваряне на падащите менюта на компютър */
+    .nav-dropdown {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-item:hover .nav-dropdown,
+    .nav-item.open .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Плавен ефект на големия бутон-постер за календара */
+    .poster-wrapper img,
+    .poster-wrapper .poster-fallback-inner {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .poster-wrapper:hover img,
+    .poster-wrapper:hover .poster-fallback-inner {
+      transform: scale(1.02);
+    }
+
+    /* Фина лента за превъртане */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8E4BC;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6C8E1B;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-ink relative">
+
+  <!-- ==================== ДЕЛИКАТНИ БОТАНИЧЕСКИ ЪГЛОВИ ЛИСТА ==================== -->
+  <svg aria-hidden="true" class="pointer-events-none fixed top-0 left-0 w-44 sm:w-64 h-44 sm:h-64 text-brand opacity-[0.07] -z-10" viewBox="0 0 220 220" fill="none">
+    <path d="M-10 15 C45 35, 95 75, 130 145" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path d="M25 32 C60 15, 95 25, 105 55 C70 65, 40 55, 25 32 Z" fill="currentColor"/>
+    <path d="M58 64 C95 52, 130 68, 135 98 C98 104, 70 90, 58 64 Z" fill="currentColor"/>
+    <path d="M12 68 C45 78, 62 110, 48 140 C18 125, 4 98, 12 68 Z" fill="currentColor"/>
+    <path d="M90 105 C120 102, 148 120, 145 148 C115 148, 95 130, 90 105 Z" fill="currentColor"/>
+  </svg>
+  <svg aria-hidden="true" class="pointer-events-none fixed bottom-0 right-0 w-48 sm:w-72 h-48 sm:h-72 text-brand opacity-[0.07] -z-10 rotate-180" viewBox="0 0 220 220" fill="none">
+    <path d="M-10 15 C45 35, 95 75, 130 145" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path d="M25 32 C60 15, 95 25, 105 55 C70 65, 40 55, 25 32 Z" fill="currentColor"/>
+    <path d="M58 64 C95 52, 130 68, 135 98 C98 104, 70 90, 58 64 Z" fill="currentColor"/>
+    <path d="M12 68 C45 78, 62 110, 48 140 C18 125, 4 98, 12 68 Z" fill="currentColor"/>
+    <path d="M90 105 C120 102, 148 120, 145 148 C115 148, 95 130, 90 105 Z" fill="currentColor"/>
+  </svg>
+
+  <!-- ==================== ИЗВЕСТИЕ (TOAST — без alert()) ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-brand text-white px-4 py-3 rounded-2xl shadow-xl border-2 border-sunlit text-sm font-medium flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-sunlit shrink-0"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ==================== ХЕДЪР (DESKTOP & MOBILE) ==================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-cardBorder sticky top-0 z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+      <!-- ГОРНА ЛЕНТА ЗА КОМПЮТЪР (DESKTOP) -->
+      <div class="hidden md:flex items-center justify-between py-3 gap-6">
+        <!-- Ляво: Кръгло лого + Име -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3.5 group text-left focus:outline-none shrink-0" aria-label="От Градинката">
+          <div class="w-14 h-14 rounded-full bg-white border-2 border-brand flex items-center justify-center overflow-hidden shadow-sm group-hover:border-brandHover transition-colors shrink-0">
+            <!-- Автоматично зареждане: logo.png -> logo.jpeg -> чиста ботаническа емблема в #6C8E1B -->
+            <img
+              src="logo.png"
+              alt="От Градинката"
+              class="w-full h-full object-contain p-0.5"
+              onerror="handleLogoError(this)"
+            />
+            <svg class="hidden w-11 h-11 text-brand" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+              <path d="M50 11 C38 11 31 18 29 25 C20 27 16 33 21 38 C28 45 72 45 79 38 C84 33 80 27 71 25 C69 18 62 11 50 11 Z M36 24 C40 20 60 20 64 24 C56 26 44 26 36 24 Z"/>
+              <path d="M38 41 C38 51 44 56 50 56 C56 56 62 51 62 41 C56 43 44 43 38 41 Z" fill="none" stroke="currentColor" stroke-width="3.2"/>
+              <path d="M27 64 C29 53 38 52 44 55 L42 66 Z"/>
+              <path d="M73 64 C71 53 62 52 56 55 L58 66 Z"/>
+              <path d="M24 66 Q50 56 76 66 L70 86 Q50 93 30 86 Z"/>
+              <path d="M31 73 Q50 78 69 73" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M34 80 Q50 84 66 80" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M26 65 C17 61 14 53 19 49 C24 52 27 59 26 65 Z"/>
+              <path d="M74 65 C83 61 86 53 81 49 C76 52 73 59 74 65 Z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-serif font-bold text-xl text-brand group-hover:text-brandHover transition-colors" data-i18n="brandName">От Градинката</div>
+            <div class="text-[11px] font-medium text-ink/60" data-i18n="brandTagline">За хоби градинари</div>
+          </div>
+        </button>
+
+        <!-- Център: Търсачка с лупа -->
+        <div class="relative flex-1 max-w-xl">
+          <input
+            id="desktop-search"
+            type="text"
+            oninput="handleSearch(this.value)"
+            onkeydown="if(event.key==='Enter') handleSearch(this.value)"
+            class="w-full bg-cream border border-cardBorder rounded-full py-2.5 pl-5 pr-12 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Търси статии, почви, култури..."
+          />
+          <button onclick="handleSearch(document.getElementById('desktop-search').value)" aria-label="Search" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-brand hover:text-brandHover transition p-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Дясно: Превключвател на език BG / EN -->
+        <div class="flex items-center bg-brandSoft border border-brandBorder rounded-full p-1 shrink-0" role="group" aria-label="Language switcher">
+          <button onclick="setLanguage('bg')" data-lang-btn="bg" class="px-3.5 py-1 rounded-full text-xs font-bold transition">BG</button>
+          <button onclick="setLanguage('en')" data-lang-btn="en" class="px-3.5 py-1 rounded-full text-xs font-bold transition">EN</button>
+        </div>
+      </div>
+
+      <!-- ОСНОВНА НАВИГАЦИОННА ЛЕНТА ЗА КОМПЮТЪР (DESKTOP) -->
+      <nav class="hidden md:flex items-center justify-center gap-2 lg:gap-4 border-t border-cardBorder/80 py-2.5 text-sm font-semibold text-ink">
+        <button onclick="navigateTo('home')" data-nav-key="home" class="nav-link-btn px-3.5 py-1.5 rounded-xl transition" data-i18n="navHome">Начало</button>
+        <button onclick="navigateTo('news')" data-nav-key="news" class="nav-link-btn px-3.5 py-1.5 rounded-xl transition" data-i18n="navNews">Новини</button>
+
+        <!-- Падащо меню: Статии (7 секции) -->
+        <div class="relative nav-item" id="dd-articles">
+          <button onclick="toggleDropdown('dd-articles')" data-nav-key="articles" class="nav-link-btn px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5">
+            <span data-i18n="navArticles">Статии</span>
+            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown absolute left-0 top-full pt-2 w-72 z-50">
+            <div id="desktop-dd-articles-list" class="bg-white border border-brandBorder rounded-2xl shadow-airy py-2 px-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Падащо меню: От семето до масата (3 секции) -->
+        <div class="relative nav-item" id="dd-seed">
+          <button onclick="toggleDropdown('dd-seed')" data-nav-key="seed" class="nav-link-btn px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5">
+            <span data-i18n="navSeedToTable">От семето до масата</span>
+            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown absolute left-0 top-full pt-2 w-60 z-50">
+            <div id="desktop-dd-seed-list" class="bg-white border border-brandBorder rounded-2xl shadow-airy py-2 px-1.5"></div>
+          </div>
+        </div>
+
+        <button onclick="navigateTo('products')" data-nav-key="products" class="nav-link-btn px-3.5 py-1.5 rounded-xl transition" data-i18n="navProducts">Продукти</button>
+        <button onclick="navigateTo('about')" data-nav-key="about" class="nav-link-btn px-3.5 py-1.5 rounded-xl transition" data-i18n="navAbout">За Нас</button>
+      </nav>
+
+      <!-- ХЕДЪР ЗА ТЕЛЕФОН (MOBILE — по мобилната скица) -->
+      <div class="md:hidden py-3 space-y-3">
+        <!-- Ред 1: Центрирано кръгло лого -->
+        <div class="flex justify-center">
+          <button onclick="navigateTo('home')" class="flex flex-col items-center gap-1 focus:outline-none" aria-label="От Градинката">
+            <div class="w-16 h-16 rounded-full bg-white border-2 border-brand flex items-center justify-center overflow-hidden shadow-sm">
+              <img
+                src="logo.png"
+                alt="От Градинката"
+                class="w-full h-full object-contain p-0.5"
+                onerror="handleLogoError(this)"
+              />
+              <svg class="hidden w-12 h-12 text-brand" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                <path d="M50 11 C38 11 31 18 29 25 C20 27 16 33 21 38 C28 45 72 45 79 38 C84 33 80 27 71 25 C69 18 62 11 50 11 Z M36 24 C40 20 60 20 64 24 C56 26 44 26 36 24 Z"/>
+                <path d="M38 41 C38 51 44 56 50 56 C56 56 62 51 62 41 C56 43 44 43 38 41 Z" fill="none" stroke="currentColor" stroke-width="3.2"/>
+                <path d="M27 64 C29 53 38 52 44 55 L42 66 Z"/>
+                <path d="M73 64 C71 53 62 52 56 55 L58 66 Z"/>
+                <path d="M24 66 Q50 56 76 66 L70 86 Q50 93 30 86 Z"/>
+                <path d="M31 73 Q50 78 69 73" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <path d="M34 80 Q50 84 66 80" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <path d="M26 65 C17 61 14 53 19 49 C24 52 27 59 26 65 Z"/>
+                <path d="M74 65 C83 61 86 53 81 49 C76 52 73 59 74 65 Z"/>
+              </svg>
+            </div>
+            <span class="font-serif font-bold text-sm text-brand" data-i18n="brandName">От Градинката</span>
+          </button>
+        </div>
+
+        <!-- Ред 2: Хамбургер бутон (ляво) | Търсачка (център) | BG/EN (дясно) -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Menu" class="p-2.5 rounded-xl bg-brandSoft border border-brandBorder text-brand active:scale-95 transition shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <div class="relative flex-1">
+            <input
+              id="mobile-search"
+              type="text"
+              oninput="handleSearch(this.value)"
+              onkeydown="if(event.key==='Enter') handleSearch(this.value)"
+              class="w-full bg-cream border border-cardBorder rounded-xl py-2 pl-3.5 pr-9 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+              data-i18n-placeholder="searchPlaceholderShort"
+              placeholder="Търсене..."
+            />
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-brand pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+            </span>
+          </div>
+
+          <button onclick="toggleLanguage()" id="mobile-lang-btn" class="px-3.5 py-2 rounded-xl bg-brand hover:bg-brandHover text-white text-xs font-bold tracking-wide shrink-0 active:scale-95 transition shadow-sm">
+            BG
+          </button>
+        </div>
+
+        <!-- Падащо мобилно меню (Slide-down) -->
+        <div id="mobile-menu-panel" class="hidden pt-2 pb-1 border-t border-cardBorder space-y-1 text-sm font-semibold text-ink">
+          <button onclick="navigateTo('home'); closeMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-brandSoft hover:text-brand transition" data-i18n="navHome">Начало</button>
+          <button onclick="navigateTo('news'); closeMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-brandSoft hover:text-brand transition" data-i18n="navNews">Новини</button>
+
+          <div>
+            <button onclick="toggleMobileSubmenu('mob-sub-articles')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-brandSoft hover:text-brand transition">
+              <span data-i18n="navArticles">Статии</span>
+              <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="mob-sub-articles" class="hidden pl-3 pr-1 py-1 space-y-1 font-medium"></div>
+          </div>
+
+          <div>
+            <button onclick="toggleMobileSubmenu('mob-sub-seed')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-brandSoft hover:text-brand transition">
+              <span data-i18n="navSeedToTable">От семето до масата</span>
+              <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="mob-sub-seed" class="hidden pl-3 pr-1 py-1 space-y-1 font-medium"></div>
+          </div>
+
+          <button onclick="navigateTo('products'); closeMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-brandSoft hover:text-brand transition" data-i18n="navProducts">Продукти</button>
+          <button onclick="navigateTo('about'); closeMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-brandSoft hover:text-brand transition" data-i18n="navAbout">За Нас</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНО СЪДЪРЖАНИЕ ==================== -->
+  <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Попълва се динамично от JavaScript -->
+  </main>
+
+  <!-- ==================== ЗЕЛЕН ФУТЪР (#6C8E1B — ТОЧНОТО ЗЕЛЕНО ОТ ЛОГОТО) ==================== -->
+  <footer class="bg-brand text-white mt-12 border-t-4 border-sunlit">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="font-serif font-bold text-xl text-white mb-2" data-i18n="brandName">От Градинката</div>
+        <p class="text-sm text-white/90 leading-relaxed mb-4" data-i18n="footerMotto">
+          С уважение към традицията, но с очи към знанието!
+        </p>
+        <a id="footer-calendar-link" href="https://gradina-plan.github.io/Gradinski-kalendar/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-sunlit text-ink font-bold text-xs px-4 py-2.5 rounded-full hover:bg-white transition shadow-sm">
+          <span data-i18n="openCalendarBtn">Отвори Градински календар 2027 →</span>
+        </a>
+      </div>
+
+      <div>
+        <div class="font-serif font-bold text-sm uppercase tracking-wider text-sunlit mb-3" data-i18n="footerQuickLinks">Бързи връзки</div>
+        <ul id="footer-cat-links" class="grid grid-cols-2 gap-y-2 gap-x-3 text-sm text-white/95"></ul>
+      </div>
+
+      <div>
+        <div class="font-serif font-bold text-sm uppercase tracking-wider text-sunlit mb-3" data-i18n="footerFollowUs">Последвайте ни</div>
+        <!-- ИСТИНСКИТЕ ЛИНКОВЕ ЗА СОЦИАЛНИТЕ МРЕЖИ ВЪВ ФУТЪРА -->
+        <div class="flex flex-wrap gap-2.5 mb-4">
+          <a href="https://www.facebook.com/profile.php?id=61588771332485" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white hover:text-brand text-white text-xs font-bold transition">
+            <span>Facebook</span>
+          </a>
+          <a href="https://www.tiktok.com/@from_garden?_r=1&_t=ZN-9CH2yF9ZlaA" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white hover:text-brand text-white text-xs font-bold transition">
+            <span>TikTok</span>
+          </a>
+          <a href="https://youtube.com/@fromgarden-0707?si=YQyMhcRqIbdGWrjI" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white hover:text-brand text-white text-xs font-bold transition">
+            <span>YouTube</span>
+          </a>
+        </div>
+        <p class="text-xs text-white/80" data-i18n="footerCopyright">© 2026–2027 От Градинката. Всички права запазени.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT: ЛИНКОВЕ, СТАТИИ И АВТОМАТИЧЕН ПРЕВОД ==================== -->
+  <script>
+    /* =========================================================================
+       1. НАСТРОЙКИ И ИСТИНСКИ ЛИНКОВЕ (лесни за промяна по всяко време)
+       ========================================================================= */
+
+    // Линк към вашия Градински календар в GitHub Pages
+    const CALENDAR_URL = "https://gradina-plan.github.io/Gradinski-kalendar/";
+
+    // ИСТИНСКИ ЛИНКОВЕ КЪМ СОЦИАЛНИТЕ МРЕЖИ
+    const SOCIAL_LINKS = {
+      facebook: "https://www.facebook.com/profile.php?id=61588771332485",
+      tiktok: "https://www.tiktok.com/@from_garden?_r=1&_t=ZN-9CH2yF9ZlaA",
+      youtube: "https://youtube.com/@fromgarden-0707?si=YQyMhcRqIbdGWrjI"
+    };
+
+    // КАТЕГОРИИ (7 за "Статии" + 3 за "От семето до масата")
+    const CATEGORIES = [
+      // Група: Статии
+      {
+        id: "history",
+        group: "articles",
+        bg: "История",
+        en: "History",
+        descBg: "Откъде тръгват любимите ни зеленчуци и как хората са ги облагородили през вековете.",
+        descEn: "Where our favorite vegetables come from and how people cultivated them through the centuries."
+      },
+      {
+        id: "soils",
+        group: "articles",
+        bg: "Почви",
+        en: "Soils",
+        descBg: "Живата почва, почвената хранителна мрежа, компостът и мулчирането без прекопаване.",
+        descEn: "Living soil, the soil food web, composting, and no-till mulching."
+      },
+      {
+        id: "preparation",
+        group: "articles",
+        bg: "Подготовка за следващия сезон",
+        en: "Preparing for Next Season",
+        descBg: "Сеитбооборот, планиране на лехите, добро съседство и подготовка на разсади.",
+        descEn: "Crop rotation, bed planning, companion planting, and seedling preparation."
+      },
+      {
+        id: "pests",
+        group: "articles",
+        bg: "Вредители",
+        en: "Pests",
+        descBg: "Естествени врагове, превенция и щадящи методи за справяне с неприятелите в градината.",
+        descEn: "Natural predators, prevention, and gentle methods for managing garden pests."
+      },
+      {
+        id: "diseases",
+        group: "articles",
+        bg: "Болести",
+        en: "Diseases",
+        descBg: "Как да разпознаваме патогените и болестите по зеленчуците и да пазим растенията здрави.",
+        descEn: "How to recognize plant pathogens and diseases and keep vegetables naturally healthy."
+      },
+      {
+        id: "tips",
+        group: "articles",
+        bg: "Тънкости и трикове",
+        en: "Tips & Tricks",
+        descBg: "Практични хитринки, компостни чайове и малки тайни за богата и чиста реколта.",
+        descEn: "Practical hacks, compost teas, and little secrets for an abundant organic harvest."
+      },
+      {
+        id: "seasonal",
+        group: "articles",
+        bg: "Актуално за сезона",
+        en: "Seasonal Highlights",
+        descBg: "Най-важните грижи в градината точно сега — според времето и месеца.",
+        descEn: "The most important garden tasks right now — tailored to the season."
+      },
+
+      // Група: От семето до масата
+      {
+        id: "strawberry",
+        group: "seedToTable",
+        bg: "Ягода",
+        en: "Strawberry",
+        descBg: "Пълният път на ягодата: от избора на разсад и мулчирането до сладките плодове.",
+        descEn: "The complete journey of strawberries: from seedlings and mulching to sweet berries."
+      },
+      {
+        id: "tomato",
+        group: "seedToTable",
+        bg: "Домат",
+        en: "Tomato",
+        descBg: "От семето до ароматния домат: разсад, колтучене, съседство с босилек и тагетис.",
+        descEn: "From seed to juicy tomato: seedlings, pruning, and growing with basil and marigolds."
+      },
+      {
+        id: "cucumber",
+        group: "seedToTable",
+        bg: "Краставица",
+        en: "Cucumber",
+        descBg: "Как да отгледаме хрупкави краставици без горчивина — опори, влага и подхранване.",
+        descEn: "How to grow crisp, bitterness-free cucumbers — trellising, moisture, and feeding."
+      }
+    ];
+
+    /* =========================================================================
+       2. СТАТИИ (Първите 6 се показват в карусела „Статии“ на началната страница)
+       За да добавите нова статия: копирайте един блок { ... } най-отгоре тук!
+       ========================================================================= */
+    const ARTICLES = [
+      {
+        id: "living-soil-mulch",
+        category: "soils",
+        dateBg: "15 декември 2026",
+        dateEn: "December 15, 2026",
+        readTimeBg: "4 мин. четене",
+        readTimeEn: "4 min read",
+        imageUrl: "",
+        titleBg: "Живата почва и мулчирането: Защо земята не бива да стои гола",
+        titleEn: "Living Soil & Mulching: Why Ground Should Never Stay Bare",
+        excerptBg: "Как един слой слама пази влагата, спира образуването на почвена кора и храни милионите полезни организми.",
+        excerptEn: "How a layer of straw locks in moisture, prevents soil crusting, and feeds millions of beneficial organisms.",
+        bodyBg: [
+          "Когато оставим почвата гола под силното слънце и проливния дъжд, повърхностният ѝ слой се сбива и образува твърда кора. Водата не попива в дълбочина, а се стича, докато полезните микроорганизми и гъби страдат от прегряване.",
+          "Покриването на лехите с 5–8 см чиста слама или сухи листа променя всичко. Мулчът омекотява удара на дъждовните капки, поддържа постоянна прохлада и привлича дъждовните червеи. Те издърпват органичната материя надолу в тунелите си и я превръщат в богат хумус.",
+          "Резултатът е жива, рохкава почва, наполовина по-рядко поливане и почти никакви плевели — без нужда от тежко прекопаване."
+        ],
+        bodyEn: [
+          "When soil is left bare under intense sun and heavy rain, its top layer compacts into a hard crust. Water runs off instead of soaking in, while beneficial microbes and fungi suffer from overheating.",
+          "Covering garden beds with 5–8 cm of clean straw or dry leaves transforms the ecosystem. Mulch cushions raindrops, keeps roots cool, and invites earthworms to pull organic matter down into their tunnels, turning it into rich humus.",
+          "The result is living, crumbly soil, half as much watering, and far fewer weeds — without heavy digging."
+        ],
+        tipBg: "Преди да сложите мулча, полейте лехата обилно и се уверете, че сламата не е третирана с хербициди.",
+        tipEn: "Water the bed thoroughly before laying down mulch, and make sure the straw is free of herbicide residues."
+      },
+      {
+        id: "history-of-cucumber",
+        category: "history",
+        dateBg: "12 декември 2026",
+        dateEn: "December 12, 2026",
+        readTimeBg: "4 мин. четене",
+        readTimeEn: "4 min read",
+        imageUrl: "",
+        titleBg: "Историята на краставицата — от Хималаите до нашия двор",
+        titleEn: "The History of the Cucumber — From the Himalayas to Our Yard",
+        excerptBg: "Пътешествие от дивите бодливи и горчиви плодове преди 5000 години до модерните хрупкави сортове.",
+        excerptEn: "A journey from wild, spiny, bitter fruits 5,000 years ago to the crisp varieties in our gardens today.",
+        bodyBg: [
+          "Преди около 5000 години в подножието на Хималаите и речните долини на Североизточна Индия растели диви катерливи растения с малки, топчести, бодливи и силно горчиви плодове — древните предци на днешната краставица.",
+          "Първи ги култивирали хората от Индската цивилизация — първоначално с лечебна цел, а после и за храна. Чрез векове търпелив подбор на семената плодовете станали по-дълги, по-гладки и освежаващи.",
+          "По търговските пътища краставицата достигнала Близкия изток, Древна Гърция и Рим, където била любима на императорите, преди да стане неизменна част от нашите летни градини."
+        ],
+        bodyEn: [
+          "Around 5,000 years ago in the foothills of the Himalayas and river valleys of Northeast India, wild climbing vines bore small, round, spiny, and intensely bitter fruits — the ancient ancestors of today's cucumber.",
+          "The Indus Valley civilization first cultivated them for medicine and later for food. Through centuries of patient seed selection, the fruits gradually became elongated, smoother, and refreshing.",
+          "Along ancient trade routes, cucumbers reached the Middle East, Ancient Greece, and Rome before becoming a staple of our summer backyards."
+        ],
+        tipBg: "Древната горчивина може да се върне и днес при рязко засушаване — поливайте краставиците редовно с хладка вода.",
+        tipEn: "Ancient bitterness can still return during sudden drought stress — water cucumbers consistently with lukewarm water."
+      },
+      {
+        id: "pathogenic-bacteria-veggies",
+        category: "diseases",
+        dateBg: "09 декември 2026",
+        dateEn: "December 9, 2026",
+        readTimeBg: "5 мин. четене",
+        readTimeEn: "5 min read",
+        imageUrl: "",
+        titleBg: "Патогенни бактерии по зеленчуците: Как да ги разпознаем и спрем",
+        titleEn: "Pathogenic Bacteria on Vegetables: How to Spot & Stop Them",
+        excerptBg: "Защо превенцията, проветрението и здравият почвен микробиом са най-силният щит срещу бактериалните петна.",
+        excerptEn: "Why prevention, good airflow, and a thriving soil microbiome are your strongest shield against bacterial spots.",
+        bodyBg: [
+          "Бактериалните патогени по доматите, пипера и краставиците обичат две неща: мокри листа и топъл, застоял въздух. Често те попадат върху растенията при пръскане на почва нагоре по време на силен дъжд или при поливане отгоре вечер.",
+          "Първите признаци са дребни воднисти петна по листата, които бързо потъмняват и пожълтяват в краищата. За разлика от гъбичните болести, бактериите се разпространяват светкавично чрез заразени инструменти и мокри ръце.",
+          "Най-сигурната защита е превантивна: поливайте само в корена сутрин, мулчирайте под растенията, осигурете разстояние за проветрение и поддържайте богата почвена микрофлора, която потиска патогените."
+        ],
+        bodyEn: [
+          "Bacterial pathogens on tomatoes, peppers, and cucumbers love two things: wet foliage and warm, stagnant air. They often splash onto leaves from bare soil during heavy rain or evening overhead watering.",
+          "Early signs include tiny water-soaked leaf spots that quickly darken with yellow halos. Unlike fungal blights, bacteria spread rapidly via uncleaned pruning shears and wet hands.",
+          "Your best defense is prevention: water only at the base in the morning, mulch beneath plants, allow generous airflow, and nurture a rich soil microbiome that naturally outcompetes pathogens."
+        ],
+        tipBg: "Дезинфекцирайте ножицата си със спирт винаги когато преминавате от съмнително към здраво растение.",
+        tipEn: "Sanitize your pruning shears with rubbing alcohol whenever moving from a suspect plant to a healthy one."
+      },
+      {
+        id: "crop-rotation-companion",
+        category: "preparation",
+        dateBg: "05 декември 2026",
+        dateEn: "December 5, 2026",
+        readTimeBg: "5 мин. четене",
+        readTimeEn: "5 min read",
+        imageUrl: "",
+        titleBg: "Сеитбооборот и добро съседство в лехите за 2027",
+        titleEn: "Crop Rotation & Companion Planting in Your 2027 Beds",
+        excerptBg: "Как да редуваме семействата растения, за да пазим земята плодородна и да намалим вредителите естествено.",
+        excerptEn: "How rotating plant families keeps soil fertile and naturally lowers pest pressure season after season.",
+        bodyBg: [
+          "Засаждането на едни и същи култури на същото място всяка година изтощава определени елементи и натрупва специфични вредители и болести в почвата.",
+          "Основното правило е да редувате по семейства: след силно хранещите се Картофови (домати, пипер, патладжан) сложете Бобови (грах, зелен фасул), които обогатяват земята с азот, или Лукови (чесън, лук).",
+          "Комбинирайте сеитбооборота с добро съседство — например царевица и краставици за естествена опора и сянка, или моркови с лук за взаимна защита."
+        ],
+        bodyEn: [
+          "Planting the same crops in the exact same spot every year depletes specific nutrients and allows soil-borne pests and diseases to build up.",
+          "The core rule is rotating by plant family: follow heavy-feeding Nightshades (tomatoes, peppers, eggplants) with nitrogen-fixing Legumes (peas, green beans) or Alliums (garlic, onions).",
+          "Pair rotation with companion planting — such as corn and cucumbers for natural trellising and afternoon shade, or carrots with onions for mutual pest deterrence."
+        ],
+        tipBg: "Начертайте плана на лехите си още през зимата и запишете датите за разсад в Градински календар 2027.",
+        tipEn: "Sketch your bed layout during winter and log your seedling dates in Garden Calendar 2027."
+      },
+      {
+        id: "compost-tea-guide",
+        category: "tips",
+        dateBg: "01 декември 2026",
+        dateEn: "December 1, 2026",
+        readTimeBg: "4 мин. четене",
+        readTimeEn: "4 min read",
+        imageUrl: "",
+        titleBg: "Компостен чай за здрави растения: Природен еликсир у дома",
+        titleEn: "Compost Tea for Thriving Plants: Homemade Natural Elixir",
+        excerptBg: "Как да размножим полезните микроорганизми от узрелия компост и да подхраним градината без химия.",
+        excerptEn: "How to multiply beneficial microbes from finished compost and feed your garden without synthetic chemicals.",
+        bodyBg: [
+          "Компостният чай не е просто течен тор — той е жива напитка, пълна с полезни бактерии, гъби и микроелементи, които подсилват имунитета на растенията и съживяват почвата.",
+          "За да приготвите обикновен воден извлек, сложете 1–2 лопати добре узрял, рохкав компост в платнена торбичка и я потопете в кофа с престояла (нехлорирана) вода за 24–36 часа, като разбърквате енергично няколко пъти на ден, за да вкарате кислород.",
+          "Готовата течност трябва да мирише приятно на свежа горска пръст. Разредете я до цвят на слаб чай и полейте в корена на растенията рано сутрин или привечер."
+        ],
+        bodyEn: [
+          "Compost tea is much more than liquid fertilizer — it is a living brew teeming with beneficial bacteria, fungi, and trace minerals that boost plant immunity and awaken the soil.",
+          "To make a simple extract, place 1–2 scoops of well-aged, crumbly compost in a cloth bag and steep it in a bucket of non-chlorinated water for 24–36 hours, stirring vigorously several times a day to add oxygen.",
+          "The finished brew should smell pleasantly like fresh forest floor. Dilute it to the color of weak tea and water around plant roots in the early morning or evening."
+        ],
+        tipBg: "Използвайте компостния чай веднага след приготвянето му, докато полезните микроорганизми са най-активни.",
+        tipEn: "Use compost tea right after brewing while the beneficial microorganisms are at peak activity."
+      },
+      {
+        id: "tomatoes-basil-marigolds",
+        category: "tomato",
+        dateBg: "26 ноември 2026",
+        dateEn: "November 26, 2026",
+        readTimeBg: "5 мин. четене",
+        readTimeEn: "5 min read",
+        imageUrl: "",
+        titleBg: "От семето до масата: Домати с босилек и тагетис",
+        titleEn: "From Seed to Table: Tomatoes With Basil & Marigolds",
+        excerptBg: "Класическата тройка в градината — защо босилекът прави доматите по-вкусни, а тагетисът пази корените им.",
+        excerptEn: "The classic garden trio — why basil enhances tomato flavor while marigolds protect their roots.",
+        bodyBg: [
+          "Пътят до сладкия, ароматен домат започва със здрав разсад, достатъчно светлина и дълбоко засаждане в лехата, за да развие мощна коренова система.",
+          "Още при разсаждането добавете между коренчетата домати по няколко стръка босилек и тагетис (турта). Босилекът стимулира растежа, подобрява вкуса на плодовете и отблъсква листни въшки и комари.",
+          "Тагетисът пък е незаменим пазител под земята — корените му отделят естествени вещества, които прогонват вредните нематоди, а ярките му цветове привличат полезни опрашители."
+        ],
+        bodyEn: [
+          "The path to sweet, aromatic tomatoes begins with sturdy seedlings, plenty of sunlight, and deep transplanting so the stem develops a powerful root network.",
+          "Right at planting time, tuck basil and marigolds between your tomato plants. Basil encourages vigor, enhances fruit flavor, and helps deter aphids and mosquitoes.",
+          "Marigolds are tireless underground guardians — their roots release natural compounds that repel harmful nematodes, while their bright blooms attract helpful pollinators."
+        ],
+        tipBg: "Премахвайте най-долните листа на домата, които докосват земята, и мулчирайте със слама за пълна защита.",
+        tipEn: "Trim the lowest tomato leaves touching the ground and mulch with straw for complete protection."
+      }
+    ];
+
+    /* =========================================================================
+       3. ПЪЛЕН РЕЧНИК ЗА ПРЕВОД (BG <-> EN)
+       ========================================================================= */
+    const I18N = {
+      bg: {
+        brandName: "От Градинката",
+        brandTagline: "За хоби градинари",
+        searchPlaceholder: "Търси статии, почви, култури...",
+        searchPlaceholderShort: "Търсене...",
+        navHome: "Начало",
+        navNews: "Новини",
+        navArticles: "Статии",
+        navSeedToTable: "От семето до масата",
+        navProducts: "Продукти",
+        navAbout: "За Нас",
+
+        // Постер на календара (резервна визия + hover бутон)
+        posterBadge: "ЗА ХОБИ ГРАДИНАРИ",
+        posterBrand: "От Градинката",
+        posterTitleLine1: "ГРАДИНСКИ",
+        posterTitleLine2: "КАЛЕНДАР 2027",
+        posterMotto: "С уважение към традицията, но с очи към знанието!",
+        posterHoverCta: "Отвори календара →",
+
+        // Социални бутони под календара
+        socFbDesktop: "ФБ · От Градинката",
+        socTtDesktop: "TikTok · От Градинката",
+        socYtDesktop: "YouTube · From Garden",
+        socFbMobile: "ФБ",
+        socTtMobile: "TikTok",
+        socYtMobile: "YouTube",
+
+        // Карусел и статии
+        latestTitle: "Статии",
+        latestSubtitle: "Последните 6 добавени статии",
+        readMore: "Прочети →",
+        backHome: "← Назад към началото",
+        backBtn: "← Назад",
+        gardenTipTitle: "Съвет от градинката",
+        relatedTitle: "Още полезни статии",
+        noArticlesInCat: "Все още няма добавени статии в тази рубрика. Очаквайте скоро!",
+
+        // Търсене
+        searchResultsTitle: "Резултати от търсенето за:",
+        searchNoResults: "Няма намерени статии по тази дума. Опитайте с друга (напр. почва, домати, краставица).",
+
+        // Новини
+        newsTitle: "Новини от градинката",
+        newsSubtitle: "Какво ново подготвяме за общността на хоби градинарите.",
+        newsItems: [
+          {
+            date: "Декември 2026",
+            badge: "Ново",
+            title: "Стартира новият уебсайт „От Градинката“!",
+            text: "Вече събираме всички наши статии за жива почва, история на зеленчуците и грижа за градината на едно подредено място — на български и английски."
+          },
+          {
+            date: "Декември 2026",
+            badge: "Приложение",
+            title: "Градински календар 2027 е готов за телефон и таблет",
+            text: "Добавете календара на началния екран на устройството си и планирайте задачите и бележките си напълно безплатно."
+          },
+          {
+            date: "Скоро",
+            badge: "Видео",
+            title: "Нови кратки видеа във Facebook, TikTok и YouTube",
+            text: "Последвайте каналите ни за визуални истории за почвената хранителна мрежа, мулчирането и органичното градинарство."
+          }
+        ],
+
+        // Продукти
+        productsTitle: "Продукти и инструменти",
+        productsSubtitle: "Практични дигитални помощници за вашата градина.",
+        prodCalTitle: "Градински календар 2027 (Уеб приложение)",
+        prodCalDesc: "Интерактивен календар за телефон, таблет и компютър с отметки за задачи, дневник по дати и списък на културите.",
+        prodCalPrice: "Безплатно",
+        prodCalBtn: "Отвори календара →",
+        prodPlanTitle: "Илюстрирани планове за лехи и ръководства",
+        prodPlanDesc: "Практични визуални наръчници за сеитбооборот, добро съседство и органично отглеждане на зеленчуци.",
+        prodPlanPrice: "Очаквайте скоро",
+        prodPlanBtn: "Научи повече",
+
+        // За Нас
+        aboutTitle: "За Нас",
+        aboutLead: "От семето до масата — развитие, история и грижа.",
+        aboutP1: "Добре дошли в „От Градинката“ — пространство за органично и възстановително хоби градинарство, в което събираме знанието на едно място.",
+        aboutP2: "Вярваме, че градинарството е учение в движение. Тук изследваме историята на зеленчуците, живата почва и почвената хранителна мрежа, природната защита от болести и вредители, както и разумното планиране на сезоните.",
+        aboutP3: "Нашата мисия е хора от всички възрасти да имат достъп до ясна, съвременна и проверена информация за отглеждането на чиста храна в хармония с природата.",
+        aboutQuote: "„С уважение към традицията, но с очи към знанието!“",
+
+        // Футър
+        footerMotto: "С уважение към традицията, но с очи към знанието!",
+        openCalendarBtn: "Отвори Градински календар 2027 →",
+        footerQuickLinks: "Бързи връзки",
+        footerFollowUs: "Последвайте ни",
+        footerCopyright: "© 2026–2027 От Градинката. Всички права запазени."
+      },
+      en: {
+        brandName: "From the Garden",
+        brandTagline: "For Hobby Gardeners",
+        searchPlaceholder: "Search articles, soil, crops...",
+        searchPlaceholderShort: "Search...",
+        navHome: "Home",
+        navNews: "News",
+        navArticles: "Articles",
+        navSeedToTable: "From Seed to Table",
+        navProducts: "Products",
+        navAbout: "About Us",
+
+        // Calendar Poster (fallback visual + hover pill)
+        posterBadge: "FOR HOBBY GARDENERS",
+        posterBrand: "From the Garden",
+        posterTitleLine1: "GARDEN",
+        posterTitleLine2: "CALENDAR 2027",
+        posterMotto: "With respect to tradition, and eyes on knowledge!",
+        posterHoverCta: "Open Calendar →",
+
+        // Social Buttons under Calendar
+        socFbDesktop: "FB · From the Garden",
+        socTtDesktop: "TikTok · From the Garden",
+        socYtDesktop: "YouTube · From Garden",
+        socFbMobile: "FB",
+        socTtMobile: "TikTok",
+        socYtMobile: "YouTube",
+
+        // Carousel & Articles
+        latestTitle: "Latest Articles",
+        latestSubtitle: "6 most recently added articles",
+        readMore: "Read more →",
+        backHome: "← Back to Home",
+        backBtn: "← Back",
+        gardenTipTitle: "Tip from the Garden",
+        relatedTitle: "More helpful articles",
+        noArticlesInCat: "No articles in this section yet. Coming soon!",
+
+        // Search
+        searchResultsTitle: "Search results for:",
+        searchNoResults: "No articles found for this keyword. Try another word (e.g., soil, tomato, cucumber).",
+
+        // News
+        newsTitle: "Garden News",
+        newsSubtitle: "What's new in our hobby gardening community.",
+        newsItems: [
+          {
+            date: "December 2026",
+            badge: "New",
+            title: "The new 'From the Garden' website is live!",
+            text: "All our articles on living soil, vegetable history, and natural garden care are now gathered in one cozy place — in both Bulgarian and English."
+          },
+          {
+            date: "December 2026",
+            badge: "App",
+            title: "Garden Calendar 2027 is ready for phone & tablet",
+            text: "Add the calendar to your device's home screen and plan your daily tasks and notes completely free."
+          },
+          {
+            date: "Coming Soon",
+            badge: "Video",
+            title: "New short videos on Facebook, TikTok & YouTube",
+            text: "Follow our channels for visual stories on the soil food web, mulching, and organic gardening."
+          }
+        ],
+
+        // Products
+        productsTitle: "Products & Tools",
+        productsSubtitle: "Practical digital helpers for your garden.",
+        prodCalTitle: "Garden Calendar 2027 (Web App)",
+        prodCalDesc: "Interactive calendar for phone, tablet, and desktop with task checkboxes, daily journal notes, and crop lists.",
+        prodCalPrice: "Free",
+        prodCalBtn: "Open Calendar →",
+        prodPlanTitle: "Illustrated Bed Plans & Guides",
+        prodPlanDesc: "Practical visual guides for crop rotation, companion planting, and growing organic vegetables.",
+        prodPlanPrice: "Coming Soon",
+        prodPlanBtn: "Learn More",
+
+        // About Us
+        aboutTitle: "About Us",
+        aboutLead: "From seed to table — development, history, and care.",
+        aboutP1: "Welcome to 'From the Garden' — a space for organic and regenerative hobby gardening where practical knowledge comes together in one place.",
+        aboutP2: "We believe gardening is learning in motion. Here we explore the history of vegetables, living soil and the soil food web, natural disease and pest prevention, and thoughtful seasonal planning.",
+        aboutP3: "Our mission is to give people of all ages access to clear, up-to-date, and reliable information on growing clean food in harmony with nature.",
+        aboutQuote: "“With respect to tradition, and eyes on knowledge!”",
+
+        // Footer
+        footerMotto: "With respect to tradition, and eyes on knowledge!",
+        openCalendarBtn: "Open Garden Calendar 2027 →",
+        footerQuickLinks: "Quick Links",
+        footerFollowUs: "Follow Us",
+        footerCopyright: "© 2026–2027 From the Garden. All rights reserved."
+      }
+    };
+
+    /* =========================================================================
+       4. АВТОМАТИЧНА ВЕРИГА ЗА СНИМКИ (logo.png -> logo.jpeg -> SVG; poster)
+       ========================================================================= */
+    function handleLogoError(img) {
+      if (!img.dataset.triedJpeg) {
+        img.dataset.triedJpeg = "1";
+        img.src = "logo.jpeg";
+      } else {
+        img.style.display = "none";
+        if (img.nextElementSibling) {
+          img.nextElementSibling.classList.remove("hidden");
+        }
+      }
+    }
+
+    function handlePosterError(img) {
+      if (!img.dataset.triedJpeg) {
+        img.dataset.triedJpeg = "1";
+        img.src = "calendar-poster.jpeg";
+      } else {
+        img.style.display = "none";
+        if (img.nextElementSibling) {
+          img.nextElementSibling.classList.remove("hidden");
+          img.nextElementSibling.classList.add("flex");
+        }
+      }
+    }
+
+    /* =========================================================================
+       5. СЪСТОЯНИЕ НА ПРИЛОЖЕНИЕТО (State)
+       ========================================================================= */
+    const LANG_KEY = "ot_gradinkata_lang_v5";
+    let currentLang = localStorage.getItem(LANG_KEY) || "bg";
+    let currentView = { type: "home", id: null, query: "" };
+    let previousView = { type: "home", id: null, query: "" };
+    let carouselIndex = 0;
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.bg[key] || key;
+    }
+
+    function getCategory(catId) {
+      return CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
+    }
+
+    function getCardsPerPage() {
+      return window.innerWidth < 768 ? 1 : 3;
+    }
+
+    /* =========================================================================
+       6. ПОМОЩНИ ФУНКЦИИ (Toast, Dropdowns, Mobile Menu)
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toast-message");
+      text.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    function toggleDropdown(id) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.contains("open");
+      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("open"));
+      if (!isOpen) el.classList.add("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".nav-item")) {
+        document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("open"));
+      }
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu-panel").classList.toggle("hidden");
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("mobile-menu-panel").classList.add("hidden");
+    }
+
+    function toggleMobileSubmenu(id) {
+      document.getElementById(id).classList.toggle("hidden");
+    }
+
+    /* =========================================================================
+       7. НАВИГАЦИЯ И ЖИВО ТЪРСЕНЕ
+       ========================================================================= */
+    function navigateTo(type, id = null) {
+      if (type !== "article") {
+        previousView = { type, id, query: "" };
+      }
+      currentView = { type, id, query: "" };
+      const ds = document.getElementById("desktop-search");
+      const ms = document.getElementById("mobile-search");
+      if (ds) ds.value = "";
+      if (ms) ms.value = "";
+      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("open"));
+      updateActiveNav();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openArticle(articleId) {
+      previousView = { ...currentView };
+      currentView = { type: "article", id: articleId, query: "" };
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      currentView = { ...previousView };
+      updateActiveNav();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleSearch(val) {
+      const q = val.trim();
+      const ds = document.getElementById("desktop-search");
+      const ms = document.getElementById("mobile-search");
+      if (ds && ds.value !== val) ds.value = val;
+      if (ms && ms.value !== val) ms.value = val;
+
+      currentView = q ? { type: "search", id: null, query: q } : { type: "home", id: null, query: "" };
+      updateActiveNav();
+      renderApp();
+    }
+
+    function updateActiveNav() {
+      document.querySelectorAll(".nav-link-btn").forEach((btn) => {
+        const key = btn.getAttribute("data-nav-key");
+        let isActive = false;
+        if (key === currentView.type) isActive = true;
+        if (currentView.type === "category") {
+          const cat = getCategory(currentView.id);
+          if (key === "articles" && cat.group === "articles") isActive = true;
+          if (key === "seed" && cat.group === "seedToTable") isActive = true;
+        }
+        btn.classList.toggle("bg-brand", isActive);
+        btn.classList.toggle("text-white", isActive);
+        btn.classList.toggle("shadow-sm", isActive);
+        btn.classList.toggle("hover:bg-brandSoft", !isActive);
+        btn.classList.toggle("hover:text-brand", !isActive);
+      });
+    }
+
+    /* =========================================================================
+       8. АВТОМАТИЧНА СМЯНА НА ЕЗИКА (BG <-> EN)
+       ========================================================================= */
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      document.documentElement.lang = lang;
+      document.title = lang === "bg"
+        ? "От Градинката — За хоби градинари"
+        : "From the Garden — For Hobby Gardeners";
+
+      updateStaticTexts();
+      populateMenusAndFooter();
+      updateActiveNav();
+      renderApp();
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === "bg" ? "en" : "bg");
+    }
+
+    function updateStaticTexts() {
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        el.setAttribute("placeholder", t(key));
+      });
+      document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+        const active = btn.getAttribute("data-lang-btn") === currentLang;
+        btn.className = active
+          ? "px-3.5 py-1 rounded-full text-xs font-bold bg-brand text-white shadow-sm transition"
+          : "px-3.5 py-1 rounded-full text-xs font-bold text-ink/70 hover:text-brand transition";
+      });
+      const mobBtn = document.getElementById("mobile-lang-btn");
+      if (mobBtn) mobBtn.textContent = currentLang.toUpperCase();
+    }
+
+    function populateMenusAndFooter() {
+      const articleCats = CATEGORIES.filter((c) => c.group === "articles");
+      const seedCats = CATEGORIES.filter((c) => c.group === "seedToTable");
+
+      const makeItem = (cat, isMobile = false) => `
+        <button onclick="navigateTo('category', '${cat.id}'); ${isMobile ? 'closeMobileMenu();' : ''}"
+          class="w-full text-left px-3.5 py-2 text-sm text-ink hover:bg-brandSoft hover:text-brand flex items-center gap-2 transition rounded-xl font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+          <span>${currentLang === "bg" ? cat.bg : cat.en}</span>
+        </button>
+      `;
+
+      document.getElementById("desktop-dd-articles-list").innerHTML = articleCats.map((c) => makeItem(c)).join("");
+      document.getElementById("desktop-dd-seed-list").innerHTML = seedCats.map((c) => makeItem(c)).join("");
+      document.getElementById("mob-sub-articles").innerHTML = articleCats.map((c) => makeItem(c, true)).join("");
+      document.getElementById("mob-sub-seed").innerHTML = seedCats.map((c) => makeItem(c, true)).join("");
+
+      document.getElementById("footer-cat-links").innerHTML = articleCats
+        .map((c) => `
+          <li>
+            <button onclick="navigateTo('category', '${c.id}')" class="hover:text-sunlit transition text-left flex items-center gap-1.5">
+              <span class="text-sunlit">•</span>
+              <span>${currentLang === "bg" ? c.bg : c.en}</span>
+            </button>
+          </li>
+        `)
+        .join("");
+
+      const fCal = document.getElementById("footer-calendar-link");
+      if (fCal) fCal.href = CALENDAR_URL;
+    }
+
+    /* =========================================================================
+       9. РЕНДЕРИРАНЕ НА СТРАНИЦИТЕ
+       ========================================================================= */
+    function renderApp() {
+      const main = document.getElementById("app-main");
+      if (currentView.type === "home") {
+        main.innerHTML = renderHomeView();
+      } else if (currentView.type === "category") {
+        main.innerHTML = renderCategoryView(currentView.id);
+      } else if (currentView.type === "article") {
+        main.innerHTML = renderArticleView(currentView.id);
+      } else if (currentView.type === "news") {
+        main.innerHTML = renderNewsView();
+      } else if (currentView.type === "products") {
+        main.innerHTML = renderProductsView();
+      } else if (currentView.type === "about") {
+        main.innerHTML = renderAboutView();
+      } else if (currentView.type === "search") {
+        main.innerHTML = renderSearchView(currentView.query);
+      }
+    }
+
+    // --- НАЧАЛНА СТРАНИЦА ---
+    function renderHomeView() {
+      const articleCats = CATEGORIES.filter((c) => c.group === "articles");
+      const latestSix = ARTICLES.slice(0, 6);
+      const perPage = getCardsPerPage();
+      const totalPages = Math.ceil(latestSix.length / perPage);
+      const safePage = Math.min(Math.floor(carouselIndex / perPage), totalPages - 1);
+      const startIdx = safePage * perPage;
+      const visibleCards = latestSix.slice(startIdx, startIdx + perPage);
+
+      return `
+        <!-- HERO СЕКЦИЯ: Desktop 2 колони (Ляво: Категории | Дясно: Постер Календар + 3 Истински Социални Бутона) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+
+          <!-- Каре със 7-те категории (Ляво на компютър, 2 колони горе на телефон) -->
+          <div class="lg:col-span-3 bg-white border border-cardBorder rounded-2xl p-4 sm:p-5 shadow-airy flex flex-col justify-center">
+            <ul class="grid grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2">
+              ${articleCats.map((cat) => `
+                <li>
+                  <button onclick="navigateTo('category', '${cat.id}')"
+                    class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-brandSoft text-ink hover:text-brand font-medium text-sm transition group">
+                    <span class="w-2 h-2 rounded-full bg-brand shrink-0 group-hover:scale-125 transition-transform"></span>
+                    <span class="leading-snug">${currentLang === "bg" ? cat.bg : cat.en}</span>
+                  </button>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+
+          <!-- Дясна колона: ГОЛЯМ БУТОН-ПОСТЕР ЗА КАЛЕНДАРА + 3 ИСТИНСКИ СОЦИАЛНИ БУТОНА -->
+          <div class="lg:col-span-9 flex flex-col gap-4">
+
+            <!-- Голям кликащ се постер за Градински календар 2027 -->
+            <a href="${CALENDAR_URL}" target="_blank" rel="noopener noreferrer"
+               aria-label="Градински календар 2027"
+               class="poster-wrapper group relative block w-full rounded-2xl overflow-hidden border-2 border-brand bg-posterBg shadow-airy hover:shadow-airyHover transition-shadow">
+              <img
+                src="calendar-poster.jpg"
+                alt="Градински календар 2027"
+                class="w-full h-auto block object-cover"
+                onerror="handlePosterError(this)"
+              />
+
+              <!-- Вградена визия за предварителен преглед (докато calendar-poster.jpg се качи в GitHub) -->
+              <div class="poster-fallback-inner hidden relative w-full min-h-[250px] sm:min-h-[320px] flex-col items-center justify-center text-center px-6 py-8 bg-posterBg overflow-hidden">
+                <svg aria-hidden="true" class="absolute top-0 left-0 w-28 sm:w-40 h-28 sm:h-40 text-brand opacity-20" viewBox="0 0 140 140" fill="none">
+                  <path d="M-5 10 C35 25, 65 55, 85 95" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M20 22 C45 10, 68 18, 72 38 C48 44, 28 36, 20 22 Z" fill="currentColor"/>
+                  <circle cx="46" cy="56" r="10" fill="#DC3F22"/>
+                  <circle cx="28" cy="74" r="9" fill="#DC3F22"/>
+                </svg>
+                <svg aria-hidden="true" class="absolute top-0 right-0 w-28 sm:w-40 h-28 sm:h-40 text-brand opacity-20 -scale-x-100" viewBox="0 0 140 140" fill="none">
+                  <path d="M-5 10 C35 25, 65 55, 85 95" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M20 22 C45 10, 68 18, 72 38 C48 44, 28 36, 20 22 Z" fill="currentColor"/>
+                  <circle cx="46" cy="56" r="10" fill="#DC3F22"/>
+                  <circle cx="28" cy="74" r="9" fill="#DC3F22"/>
+                </svg>
+
+                <span class="inline-block bg-tomato text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase px-5 py-1.5 rounded-full shadow-sm mb-3">
+                  ${t("posterBadge")}
+                </span>
+
+                <div class="flex items-center gap-2 font-serif text-brand text-base sm:text-lg font-bold mb-1">
+                  <span>🌿</span>
+                  <span>${t("posterBrand")}</span>
+                  <span>🌿</span>
+                </div>
+
+                <h1 class="font-serif font-black text-3xl sm:text-5xl text-ink tracking-tight leading-none mb-4">
+                  ${t("posterTitleLine1")}<br/>
+                  <span class="text-brand">${t("posterTitleLine2")}</span>
+                </h1>
+
+                <div class="bg-sunlit text-ink text-xs sm:text-sm font-semibold px-5 py-1.5 rounded-lg shadow-sm">
+                  ${t("posterMotto")}
+                </div>
+              </div>
+
+              <!-- Плаващ бутон при задържане с мишката -->
+              <div class="absolute bottom-3.5 right-3.5 bg-brand text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-200">
+                ${t("posterHoverCta")}
+              </div>
+            </a>
+
+            <!-- 3 ИСТИНСКИ КЛИКАЩИ СЕ СОЦИАЛНИ БУТОНА ПОД КАЛЕНДАРА -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+              <a href="${SOCIAL_LINKS.facebook}" target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 bg-white hover:bg-brand text-ink hover:text-white border border-cardBorder hover:border-brand rounded-2xl py-3 px-2 sm:px-4 text-xs sm:text-sm font-semibold shadow-airy transition group">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-brand group-hover:text-white transition shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>
+                <span class="hidden sm:inline truncate">${t("socFbDesktop")}</span>
+                <span class="sm:hidden truncate">${t("socFbMobile")}</span>
+              </a>
+
+              <a href="${SOCIAL_LINKS.tiktok}" target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 bg-white hover:bg-brand text-ink hover:text-white border border-cardBorder hover:border-brand rounded-2xl py-3 px-2 sm:px-4 text-xs sm:text-sm font-semibold shadow-airy transition group">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-brand group-hover:text-white transition shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                <span class="hidden sm:inline truncate">${t("socTtDesktop")}</span>
+                <span class="sm:hidden truncate">${t("socTtMobile")}</span>
+              </a>
+
+              <a href="${SOCIAL_LINKS.youtube}" target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 bg-white hover:bg-brand text-ink hover:text-white border border-cardBorder hover:border-brand rounded-2xl py-3 px-2 sm:px-4 text-xs sm:text-sm font-semibold shadow-airy transition group">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-brand group-hover:text-white transition shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                <span class="hidden sm:inline truncate">${t("socYtDesktop")}</span>
+                <span class="sm:hidden truncate">${t("socYtMobile")}</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ПОСЛЕДНИТЕ 6 СТАТИИ (3 на екран на компютър, 1 на телефон, със стрелки ‹ ›) -->
+        <section class="mt-10 sm:mt-12">
+          <div class="flex items-center justify-between mb-5 gap-3">
+            <div class="flex items-center gap-3">
+              <h2 class="font-serif font-bold text-xl sm:text-2xl text-brand">
+                ${t("latestTitle")}
+              </h2>
+              <span class="text-xs font-medium text-ink/55 hidden sm:inline bg-white px-3 py-1 rounded-full border border-cardBorder">
+                ${t("latestSubtitle")}
+              </span>
+            </div>
+
+            <!-- Стрелки и точки за смяна -->
+            <div class="flex items-center gap-2">
+              <button onclick="slideCarousel(-1)" aria-label="Previous"
+                class="w-10 h-10 rounded-full bg-white hover:bg-brand text-brand hover:text-white border border-brandBorder hover:border-brand flex items-center justify-center font-bold text-xl transition shadow-sm">
+                ‹
+              </button>
+              <div class="flex items-center gap-1.5 px-1">
+                ${Array.from({ length: totalPages }).map((_, idx) => `
+                  <button onclick="setCarouselPage(${idx})" aria-label="Page ${idx + 1}"
+                    class="h-2.5 rounded-full transition-all ${safePage === idx ? 'w-6 bg-brand' : 'w-2.5 bg-brandBorder hover:bg-brand/50'}"></button>
+                `).join("")}
+              </div>
+              <button onclick="slideCarousel(1)" aria-label="Next"
+                class="w-10 h-10 rounded-full bg-brand hover:bg-brandHover text-white flex items-center justify-center font-bold text-xl transition shadow-sm">
+                ›
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${visibleCards.map((art) => renderArticleCard(art)).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function slideCarousel(dir) {
+      const perPage = getCardsPerPage();
+      const total = Math.min(6, ARTICLES.length);
+      const totalPages = Math.ceil(total / perPage);
+      const currentPage = Math.floor(carouselIndex / perPage);
+      const nextPage = (currentPage + dir + totalPages) % totalPages;
+      carouselIndex = nextPage * perPage;
+      renderApp();
+    }
+
+    function setCarouselPage(page) {
+      carouselIndex = page * getCardsPerPage();
+      renderApp();
+    }
+
+    function renderArticleCard(art) {
+      const cat = getCategory(art.category);
+      const title = currentLang === "bg" ? art.titleBg : art.titleEn;
+      const excerpt = currentLang === "bg" ? art.excerptBg : art.excerptEn;
+      const date = currentLang === "bg" ? art.dateBg : art.dateEn;
+      const catName = currentLang === "bg" ? cat.bg : cat.en;
+
+      const coverHtml = art.imageUrl
+        ? `<img src="${art.imageUrl}" alt="${title}" class="w-full h-40 object-cover" onerror="this.style.display='none';" />`
+        : `
+          <div class="h-28 w-full bg-gradient-to-br from-brandSoft via-cream to-brandSoft/70 border-b border-cardBorder flex items-center justify-center relative overflow-hidden">
+            <svg aria-hidden="true" class="w-20 h-20 text-brand opacity-20" viewBox="0 0 100 100" fill="none">
+              <path d="M50 85 C50 55, 50 35, 50 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <path d="M50 52 C30 48, 22 32, 30 22 C44 26, 52 38, 50 52 Z" fill="currentColor"/>
+              <path d="M50 42 C70 38, 78 22, 70 12 C56 16, 48 28, 50 42 Z" fill="currentColor"/>
+            </svg>
+          </div>
+        `;
+
+      return `
+        <article onclick="openArticle('${art.id}')"
+          class="cursor-pointer bg-white border border-cardBorder rounded-2xl overflow-hidden shadow-airy hover:shadow-airyHover hover:border-brandBorder hover:-translate-y-1 transition-all duration-200 flex flex-col group">
+          ${coverHtml}
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 text-xs mb-3">
+              <span class="bg-brandSoft text-brand font-semibold px-3 py-1 rounded-full">
+                ${catName}
+              </span>
+              <span class="text-ink/50 font-medium">${date}</span>
+            </div>
+            <h3 class="font-serif font-bold text-base sm:text-lg text-ink group-hover:text-brand transition leading-snug mb-2.5">
+              ${title}
+            </h3>
+            <p class="text-sm text-ink/70 leading-relaxed flex-1 mb-4">
+              ${excerpt}
+            </p>
+            <div class="text-xs font-bold text-brand group-hover:text-brandHover transition">
+              ${t("readMore")}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // --- ВЪТРЕШНА СТРАНИЦА: КАТЕГОРИЯ ---
+    function renderCategoryView(catId) {
+      const cat = getCategory(catId);
+      const list = ARTICLES.filter((a) => a.category === catId);
+      const catName = currentLang === "bg" ? cat.bg : cat.en;
+      const catDesc = currentLang === "bg" ? cat.descBg : cat.descEn;
+      const groupName = cat.group === "articles" ? t("navArticles") : t("navSeedToTable");
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('home')" class="text-sm font-bold text-brand hover:text-brandHover transition">
+              ${t("backHome")}
+            </button>
+            <div class="flex items-center gap-2 text-xs font-medium text-ink/60">
+              <span>${groupName}</span>
+              <span>/</span>
+              <span class="text-ink font-semibold">${catName}</span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-cardBorder rounded-2xl p-6 sm:p-8 shadow-airy border-l-4 border-l-brand">
+            <h1 class="font-serif font-bold text-2xl sm:text-3xl text-brand mb-2">${catName}</h1>
+            <p class="text-sm sm:text-base text-ink/75 leading-relaxed max-w-3xl">${catDesc}</p>
+          </div>
+
+          ${list.length > 0
+            ? `<div class="grid grid-cols-1 md:grid-cols-3 gap-5">${list.map((a) => renderArticleCard(a)).join("")}</div>`
+            : `<div class="bg-white border border-cardBorder rounded-2xl p-10 text-center text-ink/65 font-medium shadow-airy">${t("noArticlesInCat")}</div>`
+          }
+        </div>
+      `;
+    }
+
+    // --- ВЪТРЕШНА СТРАНИЦА: ЧЕТЕНЕ НА СТАТИЯ ---
+    function renderArticleView(articleId) {
+      const art = ARTICLES.find((a) => a.id === articleId);
+      if (!art) return renderHomeView();
+
+      const cat = getCategory(art.category);
+      const title = currentLang === "bg" ? art.titleBg : art.titleEn;
+      const date = currentLang === "bg" ? art.dateBg : art.dateEn;
+      const readTime = currentLang === "bg" ? art.readTimeBg : art.readTimeEn;
+      const paragraphs = currentLang === "bg" ? art.bodyBg : art.bodyEn;
+      const tip = currentLang === "bg" ? art.tipBg : art.tipEn;
+      const catName = currentLang === "bg" ? cat.bg : cat.en;
+
+      const related = ARTICLES.filter((a) => a.id !== art.id).slice(0, 3);
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-8">
+          <div class="flex items-center justify-between gap-3">
+            <button onclick="goBack()" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:text-brandHover transition">
+              ${t("backBtn")}
+            </button>
+            <button onclick="navigateTo('category', '${cat.id}')" class="text-xs font-semibold bg-brandSoft text-brand border border-brandBorder px-3.5 py-1.5 rounded-full hover:bg-brand hover:text-white transition">
+              ${catName}
+            </button>
+          </div>
+
+          <article class="bg-white border border-cardBorder rounded-2xl overflow-hidden shadow-airy">
+            ${art.imageUrl
+              ? `<img src="${art.imageUrl}" alt="${title}" class="w-full h-60 object-cover" onerror="this.style.display='none';" />`
+              : `<div class="h-2.5 w-full bg-brand"></div>`
+            }
+            <div class="p-6 sm:p-10">
+              <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-ink/55 mb-3">
+                <span>${date}</span>
+                <span>•</span>
+                <span>${readTime}</span>
+              </div>
+
+              <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink leading-tight mb-6">
+                ${title}
+              </h1>
+
+              <div class="space-y-4 text-base text-ink/85 leading-relaxed">
+                ${paragraphs.map((p) => `<p>${p}</p>`).join("")}
+              </div>
+
+              ${tip ? `
+                <div class="mt-8 bg-brandSoft border-l-4 border-brand rounded-r-2xl p-5">
+                  <div class="font-serif font-bold text-brand text-sm mb-1">${t("gardenTipTitle")}</div>
+                  <p class="text-sm text-ink/85 leading-relaxed">${tip}</p>
+                </div>
+              ` : ""}
+            </div>
+          </article>
+
+          <div class="space-y-4">
+            <h2 class="font-serif font-bold text-lg text-brand">${t("relatedTitle")}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${related.map((r) => renderArticleCard(r)).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- НОВИНИ ---
+    function renderNewsView() {
+      const items = t("newsItems");
+      return `
+        <div class="max-w-4xl mx-auto space-y-6">
+          <button onclick="navigateTo('home')" class="text-sm font-bold text-brand hover:text-brandHover transition">${t("backHome")}</button>
+          <div>
+            <h1 class="font-serif font-bold text-3xl text-brand mb-1">${t("newsTitle")}</h1>
+            <p class="text-sm text-ink/70">${t("newsSubtitle")}</p>
+          </div>
+          <div class="space-y-4">
+            ${items.map((item) => `
+              <div class="bg-white border border-cardBorder rounded-2xl p-5 sm:p-6 shadow-airy">
+                <div class="flex items-center gap-2.5 text-xs mb-2">
+                  <span class="bg-tomato text-white font-bold px-3 py-0.5 rounded-full">${item.badge}</span>
+                  <span class="text-ink/50 font-medium">${item.date}</span>
+                </div>
+                <h2 class="font-serif font-bold text-lg text-ink mb-1.5">${item.title}</h2>
+                <p class="text-sm text-ink/75 leading-relaxed">${item.text}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ПРОДУКТИ ---
+    function renderProductsView() {
+      return `
+        <div class="max-w-4xl mx-auto space-y-6">
+          <button onclick="navigateTo('home')" class="text-sm font-bold text-brand hover:text-brandHover transition">${t("backHome")}</button>
+          <div>
+            <h1 class="font-serif font-bold text-3xl text-brand mb-1">${t("productsTitle")}</h1>
+            <p class="text-sm text-ink/70">${t("productsSubtitle")}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white border border-cardBorder rounded-2xl p-6 shadow-airy flex flex-col justify-between">
+              <div>
+                <span class="inline-block bg-sunlit text-ink text-xs font-bold px-3 py-1 rounded-full mb-3">${t("prodCalPrice")}</span>
+                <h2 class="font-serif font-bold text-xl text-brand mb-2">${t("prodCalTitle")}</h2>
+                <p class="text-sm text-ink/75 leading-relaxed mb-6">${t("prodCalDesc")}</p>
+              </div>
+              <a href="${CALENDAR_URL}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex justify-center items-center bg-brand hover:bg-brandHover text-white font-bold text-sm px-5 py-3 rounded-xl transition shadow-sm">
+                ${t("prodCalBtn")}
+              </a>
+            </div>
+
+            <div class="bg-white border border-cardBorder rounded-2xl p-6 shadow-airy flex flex-col justify-between">
+              <div>
+                <span class="inline-block bg-brandSoft text-brand text-xs font-bold px-3 py-1 rounded-full mb-3">${t("prodPlanPrice")}</span>
+                <h2 class="font-serif font-bold text-xl text-brand mb-2">${t("prodPlanTitle")}</h2>
+                <p class="text-sm text-ink/75 leading-relaxed mb-6">${t("prodPlanDesc")}</p>
+              </div>
+              <button onclick="showToast(t('prodPlanPrice'))"
+                 class="inline-flex justify-center items-center bg-brand hover:bg-brandHover text-white font-bold text-sm px-5 py-3 rounded-xl transition shadow-sm">
+                ${t("prodPlanBtn")}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ЗА НАС ---
+    function renderAboutView() {
+      return `
+        <div class="max-w-3xl mx-auto space-y-6">
+          <button onclick="navigateTo('home')" class="text-sm font-bold text-brand hover:text-brandHover transition">${t("backHome")}</button>
+          <div class="bg-white border border-cardBorder rounded-2xl p-6 sm:p-10 shadow-airy space-y-4">
+            <h1 class="font-serif font-bold text-3xl text-brand">${t("aboutTitle")}</h1>
+            <p class="text-base font-bold text-ink">${t("aboutLead")}</p>
+            <p class="text-sm sm:text-base text-ink/80 leading-relaxed">${t("aboutP1")}</p>
+            <p class="text-sm sm:text-base text-ink/80 leading-relaxed">${t("aboutP2")}</p>
+            <p class="text-sm sm:text-base text-ink/80 leading-relaxed">${t("aboutP3")}</p>
+            <blockquote class="mt-6 bg-brandSoft border-l-4 border-brand p-4 rounded-r-2xl font-serif italic font-bold text-brand">
+              ${t("aboutQuote")}
+            </blockquote>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- РЕЗУЛТАТИ ОТ ТЪРСЕНЕ ---
+    function renderSearchView(query) {
+      const q = query.toLowerCase();
+      const matches = ARTICLES.filter((a) => {
+        const cat = getCategory(a.category);
+        const hay = currentLang === "bg"
+          ? `${a.titleBg} ${a.excerptBg} ${a.bodyBg.join(" ")} ${cat.bg}`.toLowerCase()
+          : `${a.titleEn} ${a.excerptEn} ${a.bodyEn.join(" ")} ${cat.en}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      return `
+        <div class="space-y-6">
+          <button onclick="navigateTo('home')" class="text-sm font-bold text-brand hover:text-brandHover transition">${t("backHome")}</button>
+          <h1 class="font-serif font-bold text-2xl text-ink">
+            ${t("searchResultsTitle")} <span class="text-brand">„${query}“</span>
+          </h1>
+          ${matches.length > 0
+            ? `<div class="grid grid-cols-1 md:grid-cols-3 gap-5">${matches.map((a) => renderArticleCard(a)).join("")}</div>`
+            : `<div class="bg-white border border-cardBorder rounded-2xl p-8 text-center text-ink/65 font-medium shadow-airy">${t("searchNoResults")}</div>`
+          }
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       10. СТАРТИРАНЕ И АДАПТАЦИЯ ПРИ ПРЕОРАЗМЕРЯВАНЕ
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      setLanguage(currentLang);
+    });
+
+    let lastWidth = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if ((lastWidth < 768 && window.innerWidth >= 768) || (lastWidth >= 768 && window.innerWidth < 768)) {
+        lastWidth = window.innerWidth;
+        if (currentView.type === "home") renderApp();
+      }
+    });
+  </script>
+</body>
+</html>
